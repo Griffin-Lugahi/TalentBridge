@@ -1,7 +1,22 @@
 # TalentBridge
-Needs Node.js 22.12+.
+A talent discovery and recruitment platform (work in progress).
 
-Terminal 1:  cd server && npm install && cp .env.example .env && npm run dev
-Terminal 2:  cd client && npm install && npm run dev
+**Tech:** React, Node.js, Express, PostgreSQL, JWT authentication
 
-Open http://localhost:5173
+## Working so far
+- Sign up and log in as talent or employer
+- Employers can post jobs (through the API)
+- Anyone can browse jobs
+
+## Run it locally
+Needs Node.js 22.12+ and PostgreSQL.
+
+1. Create the database:
+```
+psql -U postgres -c "CREATE DATABASE talentbridge;"
+psql -U postgres -d talentbridge -f server/db/schema.sql
+```
+2. Copy `server/.env.example` to `server/.env` and fill in `PGPASSWORD` and `JWT_SECRET`.
+3. In one terminal: `cd server && npm install && npm run dev`
+4. In another: `cd client && npm install && npm run dev`
+5. Open http://localhost:5173
