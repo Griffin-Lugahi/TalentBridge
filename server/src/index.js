@@ -1,6 +1,7 @@
 import express from 'express';
 import { pool } from './db.js';
 import { authRouter } from './auth.js';
+import { requireAuth, requireRole } from './middleware.js';
 
 const app = express();
 app.use(express.json()); // lets us read JSON request bodies
@@ -14,6 +15,10 @@ app.get('/api/health', (req, res) => {
 app.get('/api/health/db', async (req, res) => {
   const result = await pool.query('SELECT COUNT(*) FROM users');
   res.json({ users: Number(result.rows[0].count) });
+});
+
+app.get('/api/employer-only', requireAuth, requireRole('employer'), (req, res) => {
+  res.json({ message: 'Welcome, employer' });
 });
 
 const port = process.env.PORT || 4000;
