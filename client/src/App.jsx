@@ -1,27 +1,43 @@
-import { useEffect, useState } from 'react';
-import Jobs from './Jobs.jsx';
 import Auth from './Auth.jsx';
+import Jobs from './Jobs.jsx';
+
+const features = [
+  ['Find the right fit', 'Discover opportunities that match your skills and goals.'],
+  ['Hire top talent', 'Post roles and reach skilled professionals.'],
+  ['Grow your career', 'Build your visibility and take the next step.'],
+];
 
 export default function App() {
-  const [status, setStatus] = useState('Checking the server…');
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((res) => {
-        if (!res.ok) throw new Error('Bad response');
-        return res.json();
-      })
-      .then((data) => setStatus(`Server is ${data.status}`))
-      .catch(() => setStatus('Cannot reach the server. Is it running?'));
-  }, []);
-
   return (
-    <main>
-      <h1>TalentBridge</h1>
-      <p>Where skilled talent meets the right opportunity.</p>
-      <p>{status}</p>
-      <Auth />
-      <Jobs />
-    </main>
+    <>
+      <nav>
+        <strong className="logo">Talent<span>Bridge</span></strong>
+        <a href="#jobs">Find jobs</a>
+        <a href="#account">Account</a>
+      </nav>
+
+      <main>
+        <section>
+          <p className="pill">Connecting talent with opportunity</p>
+          <h1>Where skilled talent meets the right <span>opportunity.</span></h1>
+          <p className="intro">
+            TalentBridge helps professionals discover the right opportunities
+            and helps companies find skilled people.
+          </p>
+          <div id="account"><Auth /></div>
+        </section>
+
+        <div id="jobs" className="panel"><Jobs /></div>
+      </main>
+
+      <section className="features">
+        {features.map(([title, text]) => (
+          <article key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </section>
+    </>
   );
 }
