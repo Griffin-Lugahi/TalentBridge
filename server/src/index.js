@@ -1,4 +1,5 @@
 import express from 'express';
+import { pool } from './db.js';
 
 const app = express();
 app.use(express.json()); // lets us read JSON request bodies
@@ -6,6 +7,11 @@ app.use(express.json()); // lets us read JSON request bodies
 // A first REST endpoint to check the server is alive
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', app: 'TalentBridge' });
+});
+
+app.get('/api/health/db', async (req, res) => {
+  const result = await pool.query('SELECT COUNT(*) FROM users');
+  res.json({ users: Number(result.rows[0].count) });
 });
 
 const port = process.env.PORT || 4000;

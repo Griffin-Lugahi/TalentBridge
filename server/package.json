@@ -1,6 +1,11 @@
 {
   "name": "talentbridge-server",
   "type": "module",
-  "scripts": { "dev": "node --watch --env-file=.env src/index.js" },
-  "dependencies": { "express": "^5.1.0" }
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.23.1"
+  }
 }
