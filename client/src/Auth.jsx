@@ -13,7 +13,7 @@ async function post(url, body) {
 
 export default function Auth() {
   const [isSignup, setIsSignup] = useState(false);
-  const [user, setUser] = useState(null);
+ const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user')));
   const [error, setError] = useState('');
 
   async function handleSubmit(e) {
@@ -32,6 +32,7 @@ export default function Auth() {
 
   function logOut() {
     localStorage.removeItem('token');
+    localStorage.removeItem('user');
     setUser(null);
   }
 
