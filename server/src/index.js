@@ -23,5 +23,7 @@ app.get('/api/employer-only', requireAuth, requireRole('employer'), (req, res) =
   res.json({ message: 'Welcome, employer' });
 });
 
+app.use(express.static(new URL('../../client/dist', import.meta.url).pathname));
+
 const port = process.env.PORT || 4000;
 app.listen(port, () => console.log(`API running on http://localhost:${port}`));
