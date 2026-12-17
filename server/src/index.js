@@ -2,10 +2,12 @@ import express from 'express';
 import { pool } from './db.js';
 import { authRouter } from './auth.js';
 import { requireAuth, requireRole } from './middleware.js';
+import { jobsRouter } from './jobs.js';
 
 const app = express();
 app.use(express.json()); // lets us read JSON request bodies
 app.use('/api/auth', authRouter);
+app.use('/api/jobs', jobsRouter);
 
 // A first REST endpoint to check the server is alive
 app.get('/api/health', (req, res) => {
