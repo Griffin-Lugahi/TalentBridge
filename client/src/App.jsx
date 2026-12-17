@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Jobs from './Jobs.jsx';
+import Auth from './Auth.jsx';
 
 export default function App() {
   const [status, setStatus] = useState('Checking the server…');
@@ -19,6 +20,7 @@ export default function App() {
       <h1>TalentBridge</h1>
       <p>Where skilled talent meets the right opportunity.</p>
       <p>{status}</p>
+      <Auth />
       <Jobs />
     </main>
   );

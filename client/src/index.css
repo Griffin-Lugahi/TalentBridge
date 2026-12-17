@@ -2,3 +2,6 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #040a1c; color
 main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem; }
 h1 { color: #6c5cff; }
 .job { border: 1px solid #26304f; border-radius: 12px; padding: 0 1.25rem; margin-bottom: 1rem; background: #0b132b; }
+.auth { display: grid; gap: 0.75rem; max-width: 20rem; }
+input, select, button { padding: 0.6rem; border-radius: 8px; border: 1px solid #26304f; font: inherit; }
+button { background: #5036f5; color: #fff; cursor: pointer; }
