@@ -38,3 +38,19 @@ jobsRouter.post('/', requireAuth, requireRole('employer'), async (req, res) => {
   );
   res.status(201).json(job.rows[0]);
 });
+
+// Only talent can apply
+jobsRouter.post('/:id/apply', requireAuth, requireRole('talent'), async (req, res) => {
+  try {
+    await pool.query('INSERT INTO applications (job_id, user_id) VALUES ($1, $2)', [
+      req.params.id,
+      req.user.id,
+    ]);
+    res.status(201).json({ message: 'Application sent' });
+  } catch (err) {
+    if (err.code === '23505') {
+      return res.status(409).json({ error: 'You already applied' });
+    }
+    throw err;
+  }
+});

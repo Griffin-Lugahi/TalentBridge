@@ -17,6 +17,17 @@ export default function Jobs() {
       .catch(() => setMessage('Could not load jobs'));
   }, []);
 
+    const [notes, setNotes] = useState({});
+
+  async function apply(id) {
+    const res = await fetch(`/api/jobs/${id}/apply`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+    });
+    const data = await res.json();
+    setNotes((old) => ({ ...old, [id]: data.message || data.error }));
+  }
+
   return (
     <section>
       <h2>Opportunities</h2>
@@ -26,6 +37,9 @@ export default function Jobs() {
           <h3>{job.title}</h3>
           <p>{job.company} {job.location && `(${job.location})`}</p>
           <p>{job.description}</p>
+                    <p>
+            <button onClick={() => apply(job.id)}>Apply</button> {notes[job.id]}
+          </p>
         </article>
       ))}
     </section>
