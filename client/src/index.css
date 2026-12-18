@@ -16,3 +16,4 @@ button { background: #5036f5; color: #fff; cursor: pointer; }
 input, select { background: #0b1228; color: #fff; }
 h1 { font-size: clamp(2rem, 4vw, 3rem); }
 .pill { margin-top: 0; }
+textarea { padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #26304f; background: #0b1228; color: #fff; font: inherit; }

@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import Auth from './Auth.jsx';
 import Jobs from './Jobs.jsx';
+import PostJob from './PostJob.jsx';
 
 const features = [
   ['Find the right fit', 'Discover opportunities that match your skills and goals.'],
@@ -8,6 +10,9 @@ const features = [
 ];
 
 export default function App() {
+  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user')));
+  const [reloadKey, setReloadKey] = useState(0);
+
   return (
     <>
       <nav>
@@ -24,10 +29,17 @@ export default function App() {
             TalentBridge helps professionals discover the right opportunities
             and helps companies find skilled people.
           </p>
-          <div id="account"><Auth /></div>
+          <div id="account">
+            <Auth user={user} setUser={setUser} />
+            {user?.role === 'employer' && (
+              <PostJob onPosted={() => setReloadKey((k) => k + 1)} />
+            )}
+          </div>
         </section>
 
-        <div id="jobs" className="panel"><Jobs /></div>
+        <div id="jobs" className="panel">
+          <Jobs user={user} reloadKey={reloadKey} />
+        </div>
       </main>
 
       <section className="features">

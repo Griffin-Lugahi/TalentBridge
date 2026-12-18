@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 
-export default function Jobs() {
+export default function Jobs({ user, reloadKey }) {
   const [jobs, setJobs] = useState([]);
   const [message, setMessage] = useState('Loading jobs…');
+  const [notes, setNotes] = useState({});
 
   useEffect(() => {
     fetch('/api/jobs')
@@ -15,9 +16,7 @@ export default function Jobs() {
         setMessage(data.length ? '' : 'No jobs yet');
       })
       .catch(() => setMessage('Could not load jobs'));
-  }, []);
-
-    const [notes, setNotes] = useState({});
+  }, [reloadKey]);
 
   async function apply(id) {
     const res = await fetch(`/api/jobs/${id}/apply`, {
@@ -37,9 +36,11 @@ export default function Jobs() {
           <h3>{job.title}</h3>
           <p>{job.company} {job.location && `(${job.location})`}</p>
           <p>{job.description}</p>
-                    <p>
-            <button onClick={() => apply(job.id)}>Apply</button> {notes[job.id]}
-          </p>
+          {user?.role === 'talent' && (
+            <p>
+              <button onClick={() => apply(job.id)}>Apply</button> {notes[job.id]}
+            </p>
+          )}
         </article>
       ))}
     </section>

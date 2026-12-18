@@ -11,9 +11,8 @@ async function post(url, body) {
   return data;
 }
 
-export default function Auth() {
+export default function Auth({ user, setUser }) {
   const [isSignup, setIsSignup] = useState(false);
- const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user')));
   const [error, setError] = useState('');
 
   async function handleSubmit(e) {
@@ -24,6 +23,7 @@ export default function Auth() {
       if (isSignup) await post('/api/auth/signup', form);
       const data = await post('/api/auth/login', form);
       localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
       setUser(data.user);
     } catch (err) {
       setError(err.message);
