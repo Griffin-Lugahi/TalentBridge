@@ -1,4 +1,6 @@
 # TalentBridge
+
+**Live demo:** https://talentbridge-gqy4.onrender.com (free hosting, so the first load can take about a minute)
 A talent discovery and recruitment platform (work in progress).
 
 **Tech:** React, Node.js, Express, PostgreSQL, JWT authentication
