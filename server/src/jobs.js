@@ -1,25 +1,42 @@
 import { Router } from 'express';
 import { pool } from './db.js';
-import { requireAuth, requireRole } from './middleware.js';
+import { optionalAuth, requireAuth, requireRole } from './middleware.js';
 
 export const jobsRouter = Router();
 const filled = (v) => typeof v === 'string' && v.trim();
 
-// Anyone can browse jobs
-jobsRouter.get('/', async (req, res) => {
+// Anyone can browse. Logged-in talent also get a match percentage.
+jobsRouter.get('/', optionalAuth, async (req, res) => {
+  const talentId = req.user?.role === 'talent' ? req.user.id : null;
   const result = await pool.query(
-    `SELECT jobs.id, title, description, location, companies.name AS company
+    `SELECT jobs.id, jobs.title, jobs.description, jobs.location,
+            companies.name AS company,
+            COALESCE((SELECT array_agg(s.name ORDER BY s.name)
+                      FROM job_skills js JOIN skills s ON s.id = js.skill_id
+                      WHERE js.job_id = jobs.id), '{}') AS skills,
+            CASE WHEN $1::int IS NULL THEN NULL ELSE
+              (SELECT ROUND(100.0 * COUNT(ts.skill_id) / COUNT(*))::int
+               FROM job_skills js
+               LEFT JOIN talent_skills ts
+                 ON ts.skill_id = js.skill_id AND ts.user_id = $1::int
+               WHERE js.job_id = jobs.id
+               HAVING COUNT(*) > 0)
+            END AS match
      FROM jobs JOIN companies ON companies.id = jobs.company_id
-     ORDER BY jobs.created_at DESC`
+     ORDER BY jobs.created_at DESC`,
+    [talentId]
   );
   res.json(result.rows);
 });
 
 // Only employers can post
 jobsRouter.post('/', requireAuth, requireRole('employer'), async (req, res) => {
-  const { company, title, description, location } = req.body ?? {};
+  const { company, title, description, location, skills = [] } = req.body ?? {};
   if (![company, title, description].every(filled)) {
     return res.status(400).json({ error: 'Company, title and description are required' });
+  }
+  if (!Array.isArray(skills) || !skills.every(Number.isInteger)) {
+    return res.status(400).json({ error: 'skills must be a list of numbers' });
   }
 
   // Reuse this employer's company, or create it
@@ -34,7 +51,11 @@ jobsRouter.post('/', requireAuth, requireRole('employer'), async (req, res) => {
   const job = await pool.query(
     `INSERT INTO jobs (company_id, title, description, location)
      VALUES ($1, $2, $3, $4) RETURNING *`,
-    [found.rows[0].id, title.trim(), description.trim(), location ?? null]
+    [found.rows[0].id, title.trim(), description.trim(), location || null]
+  );
+  await pool.query(
+    'INSERT INTO job_skills (job_id, skill_id) SELECT $1, unnest($2::int[])',
+    [job.rows[0].id, skills]
   );
   res.status(201).json(job.rows[0]);
 });

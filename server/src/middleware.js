@@ -16,3 +16,13 @@ export const requireRole = (role) => (req, res, next) => {
   }
   next();
 };
+
+// Like requireAuth, but visitors who are not logged in are allowed through
+export function optionalAuth(req, res, next) {
+  try {
+    req.user = jwt.verify(req.headers.authorization?.split(' ')[1], process.env.JWT_SECRET);
+  } catch {
+    req.user = null;
+  }
+  next();
+}

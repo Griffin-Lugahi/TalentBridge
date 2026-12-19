@@ -1,7 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState} from 'react';
 
 export default function PostJob({ onPosted }) {
   const [message, setMessage] = useState('');
+    const [skills, setSkills] = useState([]);
+
+  useEffect(() => {
+    fetch('/api/skills')
+      .then((res) => res.json())
+      .then(setSkills)
+      .catch(() => {});
+  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -13,7 +21,10 @@ export default function PostJob({ onPosted }) {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${localStorage.getItem('token')}`,
       },
-      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+            body: JSON.stringify({
+        ...Object.fromEntries(new FormData(form)),
+        skills: new FormData(form).getAll('skills').map(Number),
+      }),
     });
     const data = await res.json();
     if (res.ok) {
@@ -32,6 +43,15 @@ export default function PostJob({ onPosted }) {
       <input name="title" placeholder="Job title" required />
       <input name="location" placeholder="Location" />
       <textarea name="description" placeholder="Description" rows={4} required />
+            <p>Required skills</p>
+      <div className="chips">
+        {skills.map((skill) => (
+          <label key={skill.id} className="chip">
+            <input type="checkbox" name="skills" value={skill.id} />
+            {skill.name}
+          </label>
+        ))}
+      </div>
       {message && <p role="alert">{message}</p>}
       <button>Post job</button>
     </form>

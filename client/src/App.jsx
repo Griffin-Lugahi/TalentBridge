@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Auth from './Auth.jsx';
 import Jobs from './Jobs.jsx';
 import PostJob from './PostJob.jsx';
+import MySkills from './MySkills.jsx';
 
 const features = [
   ['Find the right fit', 'Discover opportunities that match your skills and goals.'],
@@ -33,6 +34,9 @@ export default function App() {
             <Auth user={user} setUser={setUser} />
             {user?.role === 'employer' && (
               <PostJob onPosted={() => setReloadKey((k) => k + 1)} />
+            )}
+                        {user?.role === 'talent' && (
+              <MySkills onSaved={() => setReloadKey((k) => k + 1)} />
             )}
           </div>
         </section>
