@@ -6,7 +6,7 @@ export default function Jobs({ user, reloadKey }) {
   const [notes, setNotes] = useState({});
 
   useEffect(() => {
-        const token = localStorage.getItem('token');
+    const token = localStorage.getItem('token');
     fetch('/api/jobs', { headers: token ? { Authorization: `Bearer ${token}` } : {} })
       .then((res) => {
         if (!res.ok) throw new Error('Bad response');
@@ -17,7 +17,7 @@ export default function Jobs({ user, reloadKey }) {
         setMessage(data.length ? '' : 'No jobs yet');
       })
       .catch(() => setMessage('Could not load jobs'));
-     }, [reloadKey, user?.id]);
+  }, [reloadKey, user?.id]);
 
   async function apply(id) {
     const res = await fetch(`/api/jobs/${id}/apply`, {
@@ -36,7 +36,8 @@ export default function Jobs({ user, reloadKey }) {
         <article key={job.id} className="job">
           <h3>{job.title}</h3>
           <p>{job.company} {job.location && `(${job.location})`}</p>
-                    {job.match !== null && <strong className="match">{job.match}% match</strong>}
+          <p>{job.description}</p>
+          {job.match !== null && <strong className="match">{job.match}% match</strong>}
           <div className="chips">
             {job.skills.map((name) => <span key={name} className="chip">{name}</span>)}
           </div>
