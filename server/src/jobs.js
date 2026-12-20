@@ -88,3 +88,32 @@ jobsRouter.get('/mine', requireAuth, requireRole('employer'), async (req, res) =
   );
   res.json(result.rows);
 });
+
+// Who applied to one of my jobs, with their skills and match
+jobsRouter.get('/:id/applicants', requireAuth, requireRole('employer'), async (req, res) => {
+  const owned = await pool.query(
+    `SELECT 1 FROM jobs JOIN companies ON companies.id = jobs.company_id
+     WHERE jobs.id = $1 AND companies.owner_id = $2`,
+    [req.params.id, req.user.id]
+  );
+  if (!owned.rows[0]) {
+    return res.status(404).json({ error: 'Job not found' });
+  }
+
+  const result = await pool.query(
+    `SELECT u.id, u.name, u.email, a.status, a.created_at,
+            COALESCE((SELECT array_agg(s.name ORDER BY s.name)
+                      FROM talent_skills ts JOIN skills s ON s.id = ts.skill_id
+                      WHERE ts.user_id = u.id), '{}') AS skills,
+            (SELECT ROUND(100.0 * COUNT(ts.skill_id) / COUNT(*))::int
+             FROM job_skills js
+             LEFT JOIN talent_skills ts ON ts.skill_id = js.skill_id AND ts.user_id = u.id
+             WHERE js.job_id = a.job_id
+             HAVING COUNT(*) > 0) AS match
+     FROM applications a JOIN users u ON u.id = a.user_id
+     WHERE a.job_id = $1
+     ORDER BY a.created_at`,
+    [req.params.id]
+  );
+  res.json(result.rows);
+});
