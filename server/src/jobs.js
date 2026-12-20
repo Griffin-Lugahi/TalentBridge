@@ -75,3 +75,16 @@ jobsRouter.post('/:id/apply', requireAuth, requireRole('talent'), async (req, re
     throw err;
   }
 });
+
+// An employer's own jobs, with how many people applied
+jobsRouter.get('/mine', requireAuth, requireRole('employer'), async (req, res) => {
+  const result = await pool.query(
+    `SELECT jobs.id, jobs.title, jobs.location, jobs.created_at,
+            (SELECT COUNT(*)::int FROM applications a WHERE a.job_id = jobs.id) AS applicants
+     FROM jobs JOIN companies ON companies.id = jobs.company_id
+     WHERE companies.owner_id = $1
+     ORDER BY jobs.created_at DESC`,
+    [req.user.id]
+  );
+  res.json(result.rows);
+});
