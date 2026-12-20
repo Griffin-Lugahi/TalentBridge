@@ -117,3 +117,25 @@ jobsRouter.get('/:id/applicants', requireAuth, requireRole('employer'), async (r
   );
   res.json(result.rows);
 });
+
+// Employers update an applicant's status
+jobsRouter.patch('/:id/applicants/:userId', requireAuth, requireRole('employer'), async (req, res) => {
+  const status = req.body?.status;
+  if (!['submitted', 'shortlisted', 'rejected'].includes(status)) {
+    return res.status(400).json({ error: 'Status must be submitted, shortlisted or rejected' });
+  }
+
+  const result = await pool.query(
+    `UPDATE applications SET status = $1
+     WHERE job_id = $2 AND user_id = $3
+       AND job_id IN (SELECT jobs.id FROM jobs
+                      JOIN companies ON companies.id = jobs.company_id
+                      WHERE companies.owner_id = $4)
+     RETURNING status`,
+    [status, req.params.id, req.params.userId, req.user.id]
+  );
+  if (!result.rows[0]) {
+    return res.status(404).json({ error: 'Application not found' });
+  }
+  res.json(result.rows[0]);
+});
