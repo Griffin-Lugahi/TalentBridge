@@ -1,4 +1,5 @@
 import express from 'express';
+import { authLimiter } from './limits.js';
 import helmet from 'helmet';
 import { pool } from './db.js';
 import { authRouter } from './auth.js';
@@ -7,9 +8,10 @@ import { jobsRouter } from './jobs.js';
 import { skillsRouter } from './skills.js';
 
 const app = express();
+app.set('trust proxy', 1); // Render sits behind a proxy
 app.use(helmet());
 app.use(express.json()); // lets us read JSON request bodies
-app.use('/api/auth', authRouter);
+app.use('/api/auth', authLimiter, authRouter);
 app.use('/api/jobs', jobsRouter);
 app.use('/api/skills', skillsRouter);
 
