@@ -139,3 +139,18 @@ jobsRouter.patch('/:id/applicants/:userId', requireAuth, requireRole('employer')
   }
   res.json(result.rows[0]);
 });
+
+// The jobs a talent has applied for, with the employer's decision
+jobsRouter.get('/applied', requireAuth, requireRole('talent'), async (req, res) => {
+  const result = await pool.query(
+    `SELECT jobs.id, jobs.title, companies.name AS company,
+            applications.status, applications.created_at
+     FROM applications
+     JOIN jobs ON jobs.id = applications.job_id
+     JOIN companies ON companies.id = jobs.company_id
+     WHERE applications.user_id = $1
+     ORDER BY applications.created_at DESC`,
+    [req.user.id]
+  );
+  res.json(result.rows);
+});
