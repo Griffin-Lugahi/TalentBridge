@@ -1,4 +1,5 @@
 import express from 'express';
+import helmet from 'helmet';
 import { pool } from './db.js';
 import { authRouter } from './auth.js';
 import { requireAuth, requireRole } from './middleware.js';
@@ -6,6 +7,7 @@ import { jobsRouter } from './jobs.js';
 import { skillsRouter } from './skills.js';
 
 const app = express();
+app.use(helmet());
 app.use(express.json()); // lets us read JSON request bodies
 app.use('/api/auth', authRouter);
 app.use('/api/jobs', jobsRouter);
