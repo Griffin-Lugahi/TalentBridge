@@ -30,7 +30,7 @@ jobsRouter.get('/', optionalAuth, async (req, res) => {
 });
 
 // Only employers can post
-jobsRouter.post('/', requireAuth, requireRole('employer'), async (req, res) => {
+jobsRouter.post('/', requireAuth, requireRole('employer'), limitLengths, async (req, res) => {
   const { company, title, description, location, skills = [] } = req.body ?? {};
   if (![company, title, description].every(filled)) {
     return res.status(400).json({ error: 'Company, title and description are required' });
@@ -163,3 +163,15 @@ jobsRouter.param('id', (req, res, next, id) =>
 jobsRouter.param('userId', (req, res, next, id) =>
   isId(id) ? next() : res.status(400).json({ error: 'Invalid id' })
 );
+
+// Stop huge text from being stored
+function limitLengths(req, res, next) {
+  const limits = { company: 100, title: 150, location: 100, description: 5000 };
+  for (const [field, max] of Object.entries(limits)) {
+    const value = req.body?.[field];
+    if (typeof value === 'string' && value.length > max) {
+      return res.status(400).json({ error: `${field} must be at most ${max} characters` });
+    }
+  }
+  next();
+}

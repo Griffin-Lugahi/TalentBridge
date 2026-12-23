@@ -11,9 +11,9 @@ authRouter.post('/signup', async (req, res) => {
     (value) => typeof value === 'string' && value.trim()
   );
 
-  if (!allText || password.length < 8 || !['talent', 'employer'].includes(role)) {
+  if (!allText || password.length < 8 || password.length > 72 || name.length > 100 || email.length > 254 || !['talent', 'employer'].includes(role)) {
     return res.status(400).json({
-      error: 'Name, email, a password of 8+ characters and a valid role are required',
+      error: 'Name, email, a password of 8 to 72 characters and a valid role are required',
     });
   }
 
