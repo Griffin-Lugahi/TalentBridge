@@ -1,4 +1,5 @@
 import express from 'express';
+import { apiNotFound, errorHandler } from './errors.js';
 import { authLimiter } from './limits.js';
 import helmet from 'helmet';
 import { pool } from './db.js';
@@ -30,6 +31,9 @@ app.get('/api/employer-only', requireAuth, requireRole('employer'), (req, res) =
 });
 
 app.use(express.static(new URL('../../client/dist', import.meta.url).pathname));
+
+app.use('/api', apiNotFound);
+app.use(errorHandler);
 
 const port = process.env.PORT || 4000;
 app.listen(port, () => console.log(`API running on http://localhost:${port}`));

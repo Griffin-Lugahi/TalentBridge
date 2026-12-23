@@ -154,3 +154,12 @@ jobsRouter.get('/applied', requireAuth, requireRole('talent'), async (req, res) 
   );
   res.json(result.rows);
 });
+
+// Reject ids that are not plain numbers before they reach the database
+const isId = (value) => /^\d{1,9}$/.test(value);
+jobsRouter.param('id', (req, res, next, id) =>
+  isId(id) ? next() : res.status(400).json({ error: 'Invalid id' })
+);
+jobsRouter.param('userId', (req, res, next, id) =>
+  isId(id) ? next() : res.status(400).json({ error: 'Invalid id' })
+);
