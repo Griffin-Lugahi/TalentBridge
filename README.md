@@ -24,3 +24,20 @@ psql -U postgres -d talentbridge -f server/db/seed.sql
 3. In one terminal: `cd server && npm install && npm run dev`
 4. In another: `cd client && npm install && npm run dev`
 5. Open http://localhost:5173
+
+## API
+Routes marked "talent" or "employer" need a login token (`Authorization: Bearer <token>`).
+
+| Method | Route | Who | What it does |
+|---|---|---|---|
+| POST | /api/auth/signup | anyone | Create an account |
+| POST | /api/auth/login | anyone | Log in and receive a token |
+| GET | /api/jobs | anyone | List jobs (talent also get a match %) |
+| POST | /api/jobs | employer | Post a job with required skills |
+| GET | /api/jobs/mine | employer | My jobs with applicant counts |
+| GET | /api/jobs/applied | talent | Jobs I applied for, with status |
+| POST | /api/jobs/:id/apply | talent | Apply for a job |
+| GET | /api/jobs/:id/applicants | employer | Applicants for my job |
+| PATCH | /api/jobs/:id/applicants/:userId | employer | Shortlist or reject |
+| GET | /api/skills | anyone | List all skills |
+| GET / PUT | /api/skills/mine | talent | Read or save my skills |
