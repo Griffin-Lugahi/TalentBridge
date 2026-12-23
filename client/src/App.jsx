@@ -2,7 +2,9 @@ import { useState } from 'react';
 import Auth from './Auth.jsx';
 import Jobs from './Jobs.jsx';
 import PostJob from './PostJob.jsx';
+import EmployerJobs from './EmployerJobs.jsx';
 import MySkills from './MySkills.jsx';
+import MyApplications from './MyApplications.jsx';
 
 const features = [
   ['Find the right fit', 'Discover opportunities that match your skills and goals.'],
@@ -13,6 +15,7 @@ const features = [
 export default function App() {
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user')));
   const [reloadKey, setReloadKey] = useState(0);
+  const reload = () => setReloadKey((k) => k + 1);
 
   return (
     <>
@@ -33,16 +36,22 @@ export default function App() {
           <div id="account">
             <Auth user={user} setUser={setUser} />
             {user?.role === 'employer' && (
-              <PostJob onPosted={() => setReloadKey((k) => k + 1)} />
+              <>
+                <EmployerJobs reloadKey={reloadKey} />
+                <PostJob onPosted={reload} />
+              </>
             )}
-                        {user?.role === 'talent' && (
-              <MySkills onSaved={() => setReloadKey((k) => k + 1)} />
+            {user?.role === 'talent' && (
+              <>
+                <MySkills onSaved={reload} />
+                <MyApplications reloadKey={reloadKey} />
+              </>
             )}
           </div>
         </section>
 
         <div id="jobs" className="panel">
-          <Jobs user={user} reloadKey={reloadKey} />
+          <Jobs user={user} reloadKey={reloadKey} onApplied={reload} />
         </div>
       </main>
 

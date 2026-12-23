@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function Jobs({ user, reloadKey }) {
+export default function Jobs({ user, reloadKey, onApplied }) {
   const [jobs, setJobs] = useState([]);
   const [message, setMessage] = useState('Loading jobs…');
   const [notes, setNotes] = useState({});
@@ -26,6 +26,7 @@ export default function Jobs({ user, reloadKey }) {
     });
     const data = await res.json();
     setNotes((old) => ({ ...old, [id]: data.message || data.error }));
+        if (res.ok) onApplied?.();
   }
 
   return (
