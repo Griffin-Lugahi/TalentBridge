@@ -1,4 +1,4 @@
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 
 // Slow down password guessing on login and signup
 export const authLimiter = rateLimit({
