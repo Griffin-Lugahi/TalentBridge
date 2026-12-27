@@ -52,6 +52,8 @@ export default function EmployerJobs({ reloadKey }) {
                 <article key={person.id} className="job">
                   <h3>{person.name}</h3>
                   <p>{person.email}</p>
+                                    {person.headline && <p><strong>{person.headline}</strong>{person.location && ` · ${person.location}`}</p>}
+                  {person.bio && <p>{person.bio}</p>}
                   {person.match !== null && <strong className="match">{person.match}% match</strong>}
                   <div className="chips">
                     {person.skills.map((name) => <span key={name} className="chip">{name}</span>)}

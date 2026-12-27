@@ -101,7 +101,7 @@ jobsRouter.get('/:id/applicants', requireAuth, requireRole('employer'), async (r
   }
 
   const result = await pool.query(
-    `SELECT u.id, u.name, u.email, a.status, a.created_at,
+    `SELECT u.id, u.name, u.email, a.status, a.created_at, tp.headline, tp.location, tp.bio,
             COALESCE((SELECT array_agg(s.name ORDER BY s.name)
                       FROM talent_skills ts JOIN skills s ON s.id = ts.skill_id
                       WHERE ts.user_id = u.id), '{}') AS skills,
@@ -110,7 +110,7 @@ jobsRouter.get('/:id/applicants', requireAuth, requireRole('employer'), async (r
              LEFT JOIN talent_skills ts ON ts.skill_id = js.skill_id AND ts.user_id = u.id
              WHERE js.job_id = a.job_id
              HAVING COUNT(*) > 0) AS match
-     FROM applications a JOIN users u ON u.id = a.user_id
+     FROM applications a JOIN users u ON u.id = a.user_id LEFT JOIN talent_profiles tp ON tp.user_id = u.id
      WHERE a.job_id = $1
      ORDER BY a.created_at`,
     [req.params.id]
