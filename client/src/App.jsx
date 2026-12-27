@@ -5,6 +5,7 @@ import PostJob from './PostJob.jsx';
 import EmployerJobs from './EmployerJobs.jsx';
 import MySkills from './MySkills.jsx';
 import MyApplications from './MyApplications.jsx';
+import MyProfile from './MyProfile.jsx';
 
 const features = [
   ['Find the right fit', 'Discover opportunities that match your skills and goals.'],
@@ -43,6 +44,7 @@ export default function App() {
             )}
             {user?.role === 'talent' && (
               <>
+                <MyProfile />
                 <MySkills onSaved={reload} />
                 <MyApplications reloadKey={reloadKey} />
               </>
