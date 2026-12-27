@@ -1,4 +1,5 @@
 # TalentBridge
+![TalentBridge](docs/screenshot.png)
 A talent discovery and recruitment platform (work in progress).
 
 **Live demo:** https://talentbridge-gqy4.onrender.com (free hosting, so the first load can take about a minute)
@@ -41,3 +42,16 @@ Routes marked "talent" or "employer" need a login token (`Authorization: Bearer 
 | PATCH | /api/jobs/:id/applicants/:userId | employer | Shortlist or reject |
 | GET | /api/skills | anyone | List all skills |
 | GET / PUT | /api/skills/mine | talent | Read or save my skills |
+
+## Security
+- Passwords are hashed with bcrypt and never stored or returned
+- Login tokens (JWT) expire after one day, and roles are checked on the server
+- Queries use parameters, which prevents SQL injection
+- Helmet security headers and rate limiting on login and signup
+- Inputs are validated and length-limited
+
+## What I learned
+- How a React page, an Express API and a PostgreSQL database fit together
+- Authentication versus authorization (401 versus 403)
+- Designing tables with relationships, and writing SQL joins for the match percentage
+- Deploying a full-stack app and connecting it to a hosted database
