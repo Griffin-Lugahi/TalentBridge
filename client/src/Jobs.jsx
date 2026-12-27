@@ -4,6 +4,7 @@ export default function Jobs({ user, reloadKey, onApplied }) {
   const [jobs, setJobs] = useState([]);
   const [message, setMessage] = useState('Loading jobs…');
   const [notes, setNotes] = useState({});
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -26,19 +27,37 @@ export default function Jobs({ user, reloadKey, onApplied }) {
     });
     const data = await res.json();
     setNotes((old) => ({ ...old, [id]: data.message || data.error }));
-        if (res.ok) onApplied?.();
+    if (res.ok) onApplied?.();
   }
+
+  const shown = jobs.filter((job) =>
+    `${job.title} ${job.company} ${job.location ?? ''} ${job.skills.join(' ')}`
+      .toLowerCase()
+      .includes(query.toLowerCase())
+  );
 
   return (
     <section>
-      <h2>Opportunities</h2>
+      <input
+        className="search"
+        placeholder="Search by title, skill or company"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
       {message && <p>{message}</p>}
-      {jobs.map((job) => (
+      {!message && shown.length === 0 && <p>No jobs match your search</p>}
+      {shown.map((job) => (
         <article key={job.id} className="job">
-          <h3>{job.title}</h3>
-          <p>{job.company} {job.location && `(${job.location})`}</p>
+          <div className="job-head">
+            <div>
+              <h3>{job.title}</h3>
+              <p>{job.company} {job.location && `· ${job.location}`}</p>
+            </div>
+            {job.match !== null && (
+              <div className="badge">{job.match}%<small>Match</small></div>
+            )}
+          </div>
           <p>{job.description}</p>
-          {job.match !== null && <strong className="match">{job.match}% match</strong>}
           <div className="chips">
             {job.skills.map((name) => <span key={name} className="chip">{name}</span>)}
           </div>

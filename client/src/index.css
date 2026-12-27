@@ -38,3 +38,7 @@ textarea { padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #26304f;
   .sidebar { position: static; height: auto; }
   .who { margin-top: 0; }
 }
+.search { width: 100%; box-sizing: border-box; margin: 1rem 0; }
+.job-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.badge { color: #3ddc97; font-size: 1.5rem; font-weight: 700; text-align: center; margin-top: 1rem; }
+.badge small { display: block; font-size: 0.75rem; font-weight: 400; }
