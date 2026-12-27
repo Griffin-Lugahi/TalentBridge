@@ -1,23 +1,27 @@
 import express from 'express';
-import { apiNotFound, errorHandler } from './errors.js';
-import { authLimiter } from './limits.js';
 import helmet from 'helmet';
 import { pool } from './db.js';
 import { authRouter } from './auth.js';
-import { requireAuth, requireRole } from './middleware.js';
 import { jobsRouter } from './jobs.js';
 import { skillsRouter } from './skills.js';
 import { profileRouter } from './profile.js';
-import { profileRouter } from './profile.js';
+import { authLimiter } from './limits.js';
+import { requireAuth, requireRole } from './middleware.js';
+import { apiNotFound, errorHandler } from './errors.js';
+
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is not set');
+  process.exit(1);
+}
 
 const app = express();
 app.set('trust proxy', 1); // Render sits behind a proxy
 app.use(helmet());
 app.use(express.json()); // lets us read JSON request bodies
+
 app.use('/api/auth', authLimiter, authRouter);
 app.use('/api/jobs', jobsRouter);
 app.use('/api/skills', skillsRouter);
-app.use('/api/profile', profileRouter);
 app.use('/api/profile', profileRouter);
 
 // A first REST endpoint to check the server is alive
@@ -34,8 +38,8 @@ app.get('/api/employer-only', requireAuth, requireRole('employer'), (req, res) =
   res.json({ message: 'Welcome, employer' });
 });
 
+// Serve the built React app, then answer unknown /api routes in JSON
 app.use(express.static(new URL('../../client/dist', import.meta.url).pathname));
-
 app.use('/api', apiNotFound);
 app.use(errorHandler);
 
