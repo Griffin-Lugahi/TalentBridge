@@ -2,12 +2,14 @@ const menus = {
   talent: [
     ['jobs', 'Find Jobs'],
     ['applications', 'My Applications'],
+    ['messages', 'Messages'],
     ['profile', 'Profile & Skills'],
   ],
   employer: [
     ['jobs', 'Browse Jobs'],
     ['myjobs', 'My Job Posts'],
     ['post', 'Post a Job'],
+    ['messages', 'Messages'],
   ],
 };
 

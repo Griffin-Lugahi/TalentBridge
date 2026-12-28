@@ -7,6 +7,7 @@ import EmployerJobs from './EmployerJobs.jsx';
 import MySkills from './MySkills.jsx';
 import MyProfile from './MyProfile.jsx';
 import MyApplications from './MyApplications.jsx';
+import Messages from './Messages.jsx';
 
 const titles = {
   jobs: 'Opportunities',
@@ -14,6 +15,7 @@ const titles = {
   profile: 'Profile & Skills',
   myjobs: 'My Job Posts',
   post: 'Post a Job',
+  messages: 'Messages',
 };
 
 export default function App() {
@@ -46,6 +48,7 @@ export default function App() {
         )}
         {view === 'myjobs' && <EmployerJobs reloadKey={reloadKey} />}
         {view === 'post' && <PostJob onPosted={reload} />}
+        {view === 'messages' && <Messages user={user} />}
       </div>
     </div>
   );
