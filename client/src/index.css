@@ -42,3 +42,17 @@ textarea { padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #26304f;
 .job-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
 .badge { color: #3ddc97; font-size: 1.5rem; font-weight: 700; text-align: center; margin-top: 1rem; }
 .badge small { display: block; font-size: 0.75rem; font-weight: 400; }
+
+/* Messages */
+.messages { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; }
+.contacts { display: grid; gap: 0.25rem; align-content: start; }
+.contacts button { background: #0b1228; border: 1px solid #1d2745; text-align: left; display: grid; }
+.contacts button.active { background: #141d3f; border-color: #5036f5; }
+.contacts small { color: #aab3cf; }
+.thread { border: 1px solid #1d2745; border-radius: 12px; padding: 0 1.25rem 1.25rem; background: #0b1228; min-width: 0; }
+.bubbles { display: grid; gap: 0.5rem; max-height: 22rem; overflow-y: auto; margin-bottom: 1rem; }
+.bubble { background: #141d3f; padding: 0.6rem 0.9rem; border-radius: 12px; margin: 0; max-width: 75%; overflow-wrap: anywhere; }
+.bubble.mine { background: #5036f5; justify-self: end; }
+.composer { display: flex; gap: 0.5rem; }
+.composer input { flex: 1; min-width: 0; }
+@media (max-width: 800px) { .messages { grid-template-columns: 1fr; } }
