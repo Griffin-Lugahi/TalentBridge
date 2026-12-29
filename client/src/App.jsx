@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Landing from './Landing.jsx';
 import Sidebar from './Sidebar.jsx';
 import Jobs from './Jobs.jsx';
@@ -23,6 +23,16 @@ export default function App() {
   const [view, setView] = useState('jobs');
   const [reloadKey, setReloadKey] = useState(0);
   const reload = () => setReloadKey((k) => k + 1);
+    // Stay in step when another tab logs in or out
+  useEffect(() => {
+    const sync = (e) => {
+      if (e.key === 'user' || e.key === null) {
+        setUser(JSON.parse(localStorage.getItem('user')));
+      }
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
 
   function logOut() {
     localStorage.removeItem('token');
