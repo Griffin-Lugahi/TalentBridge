@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS assessments (
+  id SERIAL PRIMARY KEY,
+  skill_id INT NOT NULL UNIQUE REFERENCES skills(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  pass_percent INT NOT NULL DEFAULT 70
+);
+
+CREATE TABLE IF NOT EXISTS questions (
+  id SERIAL PRIMARY KEY,
+  assessment_id INT NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
+  prompt TEXT NOT NULL,
+  options TEXT[] NOT NULL,
+  correct_index INT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS attempts (
+  id SERIAL PRIMARY KEY,
+  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  assessment_id INT NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
+  score INT NOT NULL,
+  total INT NOT NULL,
+  passed BOOLEAN NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+ALTER TABLE talent_skills ADD COLUMN IF NOT EXISTS verified BOOLEAN NOT NULL DEFAULT false;
