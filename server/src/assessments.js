@@ -82,3 +82,16 @@ assessmentsRouter.post('/:id/submit', async (req, res) => {
 
   res.status(201).json({ score, total, percent, passed, pass_percent: assessment.rows[0].pass_percent });
 });
+
+// My recent attempts, newest first
+assessmentsRouter.get('/history', async (req, res) => {
+  const result = await pool.query(
+    `SELECT t.id, a.title, t.score, t.total, t.passed, t.created_at
+     FROM attempts t JOIN assessments a ON a.id = t.assessment_id
+     WHERE t.user_id = $1
+     ORDER BY t.created_at DESC
+     LIMIT 20`,
+    [req.user.id]
+  );
+  res.json(result.rows);
+});
