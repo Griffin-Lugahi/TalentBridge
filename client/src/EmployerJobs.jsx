@@ -4,23 +4,32 @@ const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem('token
 
 export default function EmployerJobs({ reloadKey }) {
   const [jobs, setJobs] = useState([]);
+  const [loaded, setLoaded] = useState(false);
   const [openId, setOpenId] = useState(null);
   const [applicants, setApplicants] = useState([]);
+  const [loadingApplicants, setLoadingApplicants] = useState(false);
 
   useEffect(() => {
     fetch('/api/jobs/mine', { headers: authHeader() })
       .then((res) => res.json())
       .then((data) => setJobs(Array.isArray(data) ? data : []))
-      .catch(() => setJobs([]));
+      .catch(() => setJobs([]))
+      .finally(() => setLoaded(true));
   }, [reloadKey]);
 
   async function toggle(id) {
     if (openId === id) return setOpenId(null);
     setOpenId(id);
     setApplicants([]);
-    const res = await fetch(`/api/jobs/${id}/applicants`, { headers: authHeader() });
-    const data = await res.json();
-    setApplicants(Array.isArray(data) ? data : []);
+    setLoadingApplicants(true);
+    try {
+      const res = await fetch(`/api/jobs/${id}/applicants`, { headers: authHeader() });
+      const data = await res.json();
+      setApplicants(Array.isArray(data) ? data : []);
+    } catch {
+      setApplicants([]);
+    }
+    setLoadingApplicants(false);
   }
 
   async function setStatus(personId, status) {
@@ -30,44 +39,75 @@ export default function EmployerJobs({ reloadKey }) {
       body: JSON.stringify({ status }),
     });
     if (res.ok) {
-      setApplicants((list) =>
-        list.map((p) => (p.id === personId ? { ...p, status } : p))
-      );
+      setApplicants((list) => list.map((p) => (p.id === personId ? { ...p, status } : p)));
     }
   }
 
+  if (loaded && jobs.length === 0) {
+    return <div className="post-card"><p className="meta">You have not posted any jobs yet. Use Post a Job in the menu to add your first one.</p></div>;
+  }
+
   return (
-    <div className="auth">
-      <h2>My job posts</h2>
-      {jobs.length === 0 && <p>You have not posted any jobs yet</p>}
+    <div className="stack">
       {jobs.map((job) => (
-        <div key={job.id}>
-          <button type="button" onClick={() => toggle(job.id)}>
-            {job.title} · {job.applicants} applicant{job.applicants === 1 ? '' : 's'}
-          </button>
-          {openId === job.id && (
+        <article key={job.id} className="post-card">
+          <div className="post-head">
             <div>
-              {applicants.length === 0 && <p>No applicants yet</p>}
+              <h3>{job.title}</h3>
+              <p>
+                {job.location || 'No location'} · Posted {new Date(job.created_at).toLocaleDateString()}
+              </p>
+            </div>
+            <button type="button" className="btn-outline" onClick={() => toggle(job.id)}>
+              {openId === job.id ? 'Hide' : 'View'} applicants ({job.applicants})
+            </button>
+          </div>
+
+          {openId === job.id && (
+            <div className="applicants">
+              {loadingApplicants && <p className="meta">Loading applicants…</p>}
+              {!loadingApplicants && applicants.length === 0 && <p className="meta">No applicants yet</p>}
               {applicants.map((person) => (
-                <article key={person.id} className="job">
-                  <h3>{person.name}</h3>
-                  <p>{person.email}</p>
-                                    {person.headline && <p><strong>{person.headline}</strong>{person.location && ` · ${person.location}`}</p>}
-                  {person.bio && <p>{person.bio}</p>}
-                  {person.match !== null && <strong className="match">{person.match}% match</strong>}
-                  <div className="chips">
-                    {person.skills.map((name) => <span key={name} className="chip">{name}</span>)}
+                <div key={person.id} className="applicant">
+                  <span className="avatar">{person.name.charAt(0).toUpperCase()}</span>
+                  <div>
+                    <h4>{person.name}</h4>
+                    {person.headline && (
+                      <p><strong>{person.headline}</strong>{person.location && ` · ${person.location}`}</p>
+                    )}
+                    <p>{person.email}</p>
+                    {person.bio && <p>{person.bio}</p>}
+                    <div className="chips">
+                      {person.skills.map((name) => <span key={name} className="chip">{name}</span>)}
+                    </div>
+                    <div className="actions">
+                      <button
+                        type="button"
+                        className="btn-sm"
+                        disabled={person.status === 'shortlisted'}
+                        onClick={() => setStatus(person.id, 'shortlisted')}
+                      >
+                        Shortlist
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-sm btn-danger"
+                        disabled={person.status === 'rejected'}
+                        onClick={() => setStatus(person.id, 'rejected')}
+                      >
+                        Reject
+                      </button>
+                    </div>
                   </div>
-                  <p>Status: <strong>{person.status}</strong></p>
-                  <p>
-                    <button type="button" onClick={() => setStatus(person.id, 'shortlisted')}>Shortlist</button>{' '}
-                    <button type="button" onClick={() => setStatus(person.id, 'rejected')}>Reject</button>
-                  </p>
-                </article>
+                  <div className="side">
+                    {person.match !== null && <div className="badge">{person.match}%<small>Match</small></div>}
+                    <span className={`chip status-${person.status}`}>{person.status}</span>
+                  </div>
+                </div>
               ))}
             </div>
           )}
-        </div>
+        </article>
       ))}
     </div>
   );

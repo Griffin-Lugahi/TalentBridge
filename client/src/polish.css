@@ -56,3 +56,29 @@ nav a:hover { color: var(--accent); }
 .thread, .contacts button { box-shadow: var(--shadow); }
 .bubble { line-height: 1.4; }
 h2 { margin-top: 0; }
+
+/* employer */
+.stack { display: grid; gap: 1rem; }
+.post-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; box-shadow: var(--shadow); }
+.post-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.post-head h3 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+.post-head p, .meta { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.btn-outline { background: transparent; color: var(--text); border: 1px solid var(--input-border); }
+.btn-outline:hover { background: var(--hover); filter: none; }
+.btn-sm { padding: 0.5rem 0.9rem; font-size: 0.9rem; }
+.btn-danger { background: transparent; color: #e5484d; border: 1px solid #e5484d; }
+.btn-danger:hover { background: color-mix(in srgb, #e5484d 12%, var(--card)); filter: none; }
+button:disabled { opacity: 0.45; cursor: default; filter: none; transform: none; }
+.applicants { display: grid; gap: 0.75rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.applicant { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: start; background: var(--hover); border-radius: 12px; padding: 1rem; }
+.applicant h4 { margin: 0; font-size: 1rem; }
+.applicant p { margin: 0.25rem 0; color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.applicant .avatar { width: 2.75rem; height: 2.75rem; border-radius: 12px; display: grid; place-items: center; font-weight: 700; background: color-mix(in srgb, var(--primary) 18%, var(--card)); color: var(--accent); }
+.applicant .badge { width: 3.5rem; height: 3.5rem; }
+.applicant .chip { cursor: default; }
+.actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+.side { display: grid; gap: 0.5rem; justify-items: center; }
+@media (max-width: 600px) {
+  .applicant { grid-template-columns: auto 1fr; }
+  .applicant .side { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; }
+}
