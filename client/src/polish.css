@@ -28,3 +28,18 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .features article { padding: 1.25rem 1.5rem; transition: transform .15s, border-color .15s; }
 .features article:hover { transform: translateY(-3px); border-color: var(--accent); }
 nav a:hover { color: var(--accent); }
+
+/* jobs */
+.search { padding: 0.9rem 1.1rem; box-shadow: var(--shadow); }
+.job { padding: 1.25rem 1.5rem; box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
+.job:hover { transform: translateY(-2px); border-color: var(--accent); }
+.job h3 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+.job p { margin: 0.5rem 0; color: var(--muted); }
+.job-head { align-items: center; }
+.job-main { display: flex; gap: 1rem; align-items: center; }
+.avatar { width: 2.75rem; height: 2.75rem; flex: none; border-radius: 12px; display: grid; place-items: center; font-weight: 700; background: color-mix(in srgb, var(--primary) 18%, var(--card)); color: var(--accent); }
+.badge { margin: 0; width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-content: center; border: 3px solid var(--good); font-size: 1rem; line-height: 1.1; flex: none; }
+.badge small { font-size: 0.6rem; }
+.job .chip { cursor: default; }
+.apply-row { display: flex; align-items: center; gap: 0.75rem; }
+.note { font-size: 0.9rem; }

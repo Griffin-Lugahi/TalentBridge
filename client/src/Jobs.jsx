@@ -49,9 +49,12 @@ export default function Jobs({ user, reloadKey, onApplied }) {
       {shown.map((job) => (
         <article key={job.id} className="job">
           <div className="job-head">
-            <div>
-              <h3>{job.title}</h3>
-              <p>{job.company} {job.location && `· ${job.location}`}</p>
+            <div className="job-main">
+              <span className="avatar">{job.company.charAt(0).toUpperCase()}</span>
+              <div>
+                <h3>{job.title}</h3>
+                <p>{job.company} {job.location && `· ${job.location}`}</p>
+              </div>
             </div>
             {job.match !== null && (
               <div className="badge">{job.match}%<small>Match</small></div>
@@ -62,8 +65,9 @@ export default function Jobs({ user, reloadKey, onApplied }) {
             {job.skills.map((name) => <span key={name} className="chip">{name}</span>)}
           </div>
           {user?.role === 'talent' && (
-            <p>
-              <button onClick={() => apply(job.id)}>Apply</button> {notes[job.id]}
+            <p className="apply-row">
+              <button onClick={() => apply(job.id)}>Apply</button>
+              {notes[job.id] && <span className="note">{notes[job.id]}</span>}
             </p>
           )}
         </article>
