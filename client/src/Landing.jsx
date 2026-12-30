@@ -1,5 +1,6 @@
 import Auth from './Auth.jsx';
 import Jobs from './Jobs.jsx';
+import Stats from './Stats.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 
 const features = [
@@ -26,6 +27,7 @@ export default function Landing({ setUser }) {
             TalentBridge helps professionals discover the right opportunities
             and helps companies find skilled people.
           </p>
+          <Stats />
           <div id="account"><Auth user={null} setUser={setUser} /></div>
         </section>
         <div id="jobs" className="panel"><Jobs user={null} reloadKey={0} /></div>

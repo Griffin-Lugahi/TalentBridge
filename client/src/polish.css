@@ -95,3 +95,9 @@ button:disabled { opacity: 0.45; cursor: default; filter: none; transform: none;
 .msg.ok { color: var(--good); }
 .msg.err { color: #e5484d; }
 @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+/* stats */
+.stats { display: flex; gap: 2rem; margin: 1.5rem 0 2rem; }
+.stats div { display: grid; }
+.stats strong { font-size: 1.75rem; color: var(--accent); }
+.stats span { color: var(--muted); font-size: 0.9rem; }
