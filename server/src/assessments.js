@@ -24,3 +24,20 @@ assessmentsRouter.get('/', async (req, res) => {
   );
   res.json(result.rows);
 });
+
+// The questions for one assessment. The correct answers are never sent.
+assessmentsRouter.get('/:id/questions', async (req, res) => {
+  const assessment = await pool.query(
+    `SELECT a.id, a.title, a.pass_percent, s.name AS skill
+     FROM assessments a JOIN skills s ON s.id = a.skill_id WHERE a.id = $1`,
+    [req.params.id]
+  );
+  if (!assessment.rows[0]) {
+    return res.status(404).json({ error: 'Assessment not found' });
+  }
+  const questions = await pool.query(
+    'SELECT id, prompt, options FROM questions WHERE assessment_id = $1 ORDER BY id',
+    [req.params.id]
+  );
+  res.json({ ...assessment.rows[0], questions: questions.rows });
+});
