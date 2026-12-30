@@ -116,3 +116,7 @@ button:disabled { opacity: 0.45; cursor: default; filter: none; transform: none;
 .progress-text strong { color: var(--text); }
 .progress { height: 0.5rem; border-radius: 99px; background: var(--hover); overflow: hidden; }
 .progress div { height: 100%; background: var(--primary); transition: width 0.3s; }
+
+/* show password */
+.show { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.9rem; cursor: pointer; }
+.show input { width: auto; padding: 0; }

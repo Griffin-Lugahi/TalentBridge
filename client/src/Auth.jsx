@@ -13,6 +13,7 @@ async function post(url, body) {
 
 export default function Auth({ user, setUser }) {
   const [isSignup, setIsSignup] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
   async function handleSubmit(e) {
@@ -45,7 +46,17 @@ export default function Auth({ user, setUser }) {
       <h2>{isSignup ? 'Sign up' : 'Log in'}</h2>
       {isSignup && <input name="name" placeholder="Full name" required />}
       <input name="email" type="email" placeholder="Email" required />
-      <input name="password" type="password" placeholder="Password" minLength={8} required />
+      <input
+        name="password"
+        type={showPassword ? 'text' : 'password'}
+        placeholder="Password"
+        minLength={8}
+        required
+      />
+      <label className="show">
+        <input type="checkbox" checked={showPassword} onChange={(e) => setShowPassword(e.target.checked)} />
+        Show password
+      </label>
       {isSignup && (
         <select name="role">
           <option value="talent">I am looking for work</option>
