@@ -13,7 +13,7 @@ const menus = {
   ],
 };
 
-export default function Sidebar({ user, view, setView, onLogout }) {
+export default function Sidebar({ user, view, setView, onLogout, unread = 0 }) {
   return (
     <aside className="sidebar">
       <strong className="logo">Talent<span>Bridge</span></strong>
@@ -21,6 +21,7 @@ export default function Sidebar({ user, view, setView, onLogout }) {
         {menus[user.role].map(([key, label]) => (
           <button key={key} className={view === key ? 'active' : ''} onClick={() => setView(key)}>
             {label}
+            {key === 'messages' && unread > 0 && <span className="count">{unread}</span>}
           </button>
         ))}
       </div>

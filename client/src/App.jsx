@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Landing from './Landing.jsx';
 import Sidebar from './Sidebar.jsx';
 import Jobs from './Jobs.jsx';
@@ -22,8 +22,10 @@ export default function App() {
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user')));
   const [view, setView] = useState('jobs');
   const [reloadKey, setReloadKey] = useState(0);
+  const [unread, setUnread] = useState(0);
   const reload = () => setReloadKey((k) => k + 1);
-    // Stay in step when another tab logs in or out
+
+  // Stay in step when another tab logs in or out
   useEffect(() => {
     const sync = (e) => {
       if (e.key === 'user' || e.key === null) {
@@ -33,6 +35,26 @@ export default function App() {
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
   }, []);
+
+  const refreshUnread = useCallback(() => {
+    fetch('/api/messages/unread', {
+      headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+    })
+      .then((res) => res.json())
+      .then((data) => setUnread(data.total ?? 0))
+      .catch(() => {});
+  }, []);
+
+  // Check for unread messages while logged in
+  useEffect(() => {
+    if (!user) {
+      setUnread(0);
+      return undefined;
+    }
+    refreshUnread();
+    const timer = setInterval(refreshUnread, 10000);
+    return () => clearInterval(timer);
+  }, [user, refreshUnread]);
 
   function logOut() {
     localStorage.removeItem('token');
@@ -45,7 +67,7 @@ export default function App() {
 
   return (
     <div className="dashboard">
-      <Sidebar user={user} view={view} setView={setView} onLogout={logOut} />
+      <Sidebar user={user} view={view} setView={setView} onLogout={logOut} unread={unread} />
       <div className="content">
         <h2>{titles[view]}</h2>
         {view === 'jobs' && <Jobs user={user} reloadKey={reloadKey} onApplied={reload} />}
@@ -58,7 +80,7 @@ export default function App() {
         )}
         {view === 'myjobs' && <EmployerJobs reloadKey={reloadKey} />}
         {view === 'post' && <PostJob onPosted={reload} />}
-        {view === 'messages' && <Messages user={user} />}
+        {view === 'messages' && <Messages user={user} onRead={refreshUnread} />}
       </div>
     </div>
   );
