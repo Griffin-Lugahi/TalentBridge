@@ -1,72 +1,79 @@
-body { margin: 0; font-family: system-ui, sans-serif; background: #040a1c; color: #fff; }
+:root {
+  color-scheme: dark;
+  --bg: #040a1c; --text: #ffffff; --muted: #aab3cf;
+  --card: #0b1228; --border: #1d2745; --input-border: #26304f;
+  --sidebar: #060d24; --chip: #101a36; --hover: #141d3f;
+  --primary: #5036f5; --accent: #6c5cff; --good: #3ddc97; --pill-border: #3b2fa8;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7fc; --text: #0f1530; --muted: #5b6483;
+  --card: #ffffff; --border: #e4e7f2; --input-border: #cfd4e6;
+  --sidebar: #ffffff; --chip: #eef0fb; --hover: #eef0fb;
+  --primary: #5036f5; --accent: #5036f5; --good: #14996a; --pill-border: #cfc9fb;
+}
+
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--text); text-decoration: none; }
 nav, main, .features { max-width: 75rem; margin: 0 auto; padding: 1.5rem; }
 nav { display: flex; gap: 2rem; align-items: center; }
-a { color: #fff; text-decoration: none; }
 .logo { font-size: 1.6rem; margin-right: auto; }
-.logo span, h1 span { color: #6c5cff; }
+.logo span, h1 span { color: var(--accent); }
 main, .features { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); align-items: start; }
-h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.15; margin: 1rem 0; }
-.pill { display: inline-block; border: 1px solid #3b2fa8; border-radius: 99px; padding: 0.5rem 1rem; }
-.intro, .features p { color: #aab3cf; line-height: 1.6; }
-.panel, .features article, .job { border: 1px solid #1d2745; border-radius: 12px; padding: 0 1.25rem; background: #0b1228; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 1rem 0; }
+.pill { display: inline-block; border: 1px solid var(--pill-border); border-radius: 99px; padding: 0.5rem 1rem; margin-top: 0; }
+.intro, .features p { color: var(--muted); line-height: 1.6; }
+.panel, .features article, .job { border: 1px solid var(--border); border-radius: 12px; padding: 0 1.25rem; background: var(--card); }
 .job { margin-bottom: 1rem; }
+
 .auth { display: grid; gap: 0.75rem; max-width: 22rem; }
-input, select, button { padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #26304f; font: inherit; }
-button { background: #5036f5; color: #fff; cursor: pointer; }
-input, select { background: #0b1228; color: #fff; }
-h1 { font-size: clamp(2rem, 4vw, 3rem); }
-.pill { margin-top: 0; }
-textarea { padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #26304f; background: #0b1228; color: #fff; font: inherit; }
+input, select, textarea, button { padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--input-border); font: inherit; }
+input, select, textarea { background: var(--card); color: var(--text); }
+button { background: var(--primary); color: #fff; cursor: pointer; }
+
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
-.chip { border: 1px solid #26304f; border-radius: 8px; padding: 0.3rem 0.7rem; font-size: 0.85rem; background: #101a36; cursor: pointer; }
-.chip.on { background: #5036f5; border-color: #5036f5; }
+.chip { border: 1px solid var(--input-border); border-radius: 8px; padding: 0.3rem 0.7rem; font-size: 0.85rem; background: var(--chip); cursor: pointer; }
+.chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
 .chip input { display: none; }
-.match { color: #3ddc97; display: block; margin-top: 0.5rem; }
+.match { color: var(--good); display: block; margin-top: 0.5rem; }
+.count { background: #e5484d; color: #fff; border-radius: 99px; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem; margin-left: 0.5rem; }
 
 /* Dashboard layout */
 .dashboard { display: grid; grid-template-columns: 16rem 1fr; min-height: 100vh; }
-.sidebar { background: #060d24; border-right: 1px solid #1d2745; padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 0; height: 100vh; box-sizing: border-box; }
+.sidebar { background: var(--sidebar); border-right: 1px solid var(--border); padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 0; height: 100vh; box-sizing: border-box; }
 .menu { display: grid; gap: 0.25rem; }
-.menu button { background: transparent; border: none; text-align: left; color: #aab3cf; padding: 0.75rem 1rem; }
-.menu button.active, .menu button:hover { background: #141d3f; color: #fff; }
+.menu button { background: transparent; border: none; text-align: left; color: var(--muted); padding: 0.75rem 1rem; }
+.menu button.active, .menu button:hover { background: var(--hover); color: var(--text); }
 .who { margin-top: auto; display: grid; gap: 0.5rem; }
-.logout { background: transparent; border: 1px solid #26304f; }
+.logout, .theme { background: transparent; color: var(--text); border: 1px solid var(--input-border); }
 .content { padding: 2rem; box-sizing: border-box; max-width: 60rem; width: 100%; }
 .content > h2 { margin-top: 0; font-size: 1.75rem; }
-@media (max-width: 800px) {
-  .dashboard { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; }
-  .who { margin-top: 0; }
-}
+.content[data-view="applications"] .auth > h2,
+.content[data-view="myjobs"] .auth > h2,
+.content[data-view="post"] .auth > h2 { display: none; }
+
+/* Jobs */
 .search { width: 100%; box-sizing: border-box; margin: 1rem 0; }
 .job-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
-.badge { color: #3ddc97; font-size: 1.5rem; font-weight: 700; text-align: center; margin-top: 1rem; }
+.badge { color: var(--good); font-size: 1.5rem; font-weight: 700; text-align: center; margin-top: 1rem; }
 .badge small { display: block; font-size: 0.75rem; font-weight: 400; }
 
 /* Messages */
 .messages { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; }
 .contacts { display: grid; gap: 0.25rem; align-content: start; }
-.contacts button { background: #0b1228; border: 1px solid #1d2745; text-align: left; display: grid; }
-.contacts button.active { background: #141d3f; border-color: #5036f5; }
-.contacts small { color: #aab3cf; }
-.thread { border: 1px solid #1d2745; border-radius: 12px; padding: 0 1.25rem 1.25rem; background: #0b1228; min-width: 0; }
+.contacts button { background: var(--card); color: var(--text); border: 1px solid var(--border); text-align: left; display: grid; }
+.contacts button.active { background: var(--hover); border-color: var(--primary); }
+.contacts small { color: var(--muted); }
+.thread { border: 1px solid var(--border); border-radius: 12px; padding: 0 1.25rem 1.25rem; background: var(--card); min-width: 0; }
 .bubbles { display: grid; gap: 0.5rem; max-height: 22rem; overflow-y: auto; margin-bottom: 1rem; }
-.bubble { background: #141d3f; padding: 0.6rem 0.9rem; border-radius: 12px; margin: 0; max-width: 75%; overflow-wrap: anywhere; }
-.bubble.mine { background: #5036f5; justify-self: end; }
+.bubble { background: var(--hover); padding: 0.6rem 0.9rem; border-radius: 12px; margin: 0; max-width: 75%; overflow-wrap: anywhere; }
+.bubble.mine { background: var(--primary); color: #fff; justify-self: end; }
 .composer { display: flex; gap: 0.5rem; }
 .composer input { flex: 1; min-width: 0; }
-@media (max-width: 800px) { .messages { grid-template-columns: 1fr; } }
-.count { background: #e5484d; color: #fff; border-radius: 99px; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem; margin-left: 0.5rem; }
 
-/* The dashboard already shows a page title, so hide the duplicate inside these screens */
-.content[data-view="applications"] .auth > h2,
-.content[data-view="myjobs"] .auth > h2,
-.content[data-view="post"] .auth > h2 { display: none; }
-
-/* Each theme has its own landing page wording */
-.for-light { display: none; }
-:root[data-theme="light"] .for-dark { display: none; }
-:root[data-theme="light"] .for-light { display: block; }
-.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0 2rem; }
-.btn { display: inline-block; padding: 0.85rem 1.5rem; border-radius: 8px; background: var(--primary); color: #fff; }
-.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--input-border); }
+@media (max-width: 800px) {
+  .dashboard { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; }
+  .who { margin-top: 0; }
+  .messages { grid-template-columns: 1fr; }
+}

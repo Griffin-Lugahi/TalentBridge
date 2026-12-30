@@ -1,3 +1,4 @@
+import ThemeToggle from './ThemeToggle.jsx';
 const menus = {
   talent: [
     ['jobs', 'Find Jobs'],
@@ -29,6 +30,7 @@ export default function Sidebar({ user, view, setView, onLogout, unread = 0 }) {
         <strong>{user.name}</strong>
         <span className="chip">{user.role}</span>
       </div>
+      <ThemeToggle />
       <button className="logout" onClick={onLogout}>Log out</button>
     </aside>
   );
