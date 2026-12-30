@@ -62,3 +62,11 @@ textarea { padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #26304f;
 .content[data-view="applications"] .auth > h2,
 .content[data-view="myjobs"] .auth > h2,
 .content[data-view="post"] .auth > h2 { display: none; }
+
+/* Each theme has its own landing page wording */
+.for-light { display: none; }
+:root[data-theme="light"] .for-dark { display: none; }
+:root[data-theme="light"] .for-light { display: block; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0 2rem; }
+.btn { display: inline-block; padding: 0.85rem 1.5rem; border-radius: 8px; background: var(--primary); color: #fff; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--input-border); }
