@@ -1,0 +1,30 @@
+/* foundation */
+:root { --shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.18); --radius: 14px; }
+:root[data-theme="light"] { --shadow: 0 1px 2px rgba(15,21,48,.06), 0 8px 24px rgba(15,21,48,.07); }
+html { scroll-behavior: smooth; }
+body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { letter-spacing: -0.02em; }
+button, a, input, select, textarea { transition: background .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s; }
+button:hover { filter: brightness(1.1); }
+button:active { transform: translateY(1px); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+::placeholder { color: var(--muted); opacity: .8; }
+
+/* forms become cards */
+.content .auth, #account .auth { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; box-shadow: var(--shadow); margin-bottom: 1.5rem; }
+.content .auth { max-width: 32rem; }
+.theme:hover, .logout:hover { background: var(--hover); filter: none; }
+
+/* sidebar */
+.menu button { border-radius: 10px; font-weight: 500; }
+.menu button.active { box-shadow: inset 3px 0 0 var(--accent); }
+.who { padding: 0.75rem; border-radius: 12px; background: var(--hover); }
+.who .chip { width: fit-content; text-transform: capitalize; cursor: default; }
+
+/* landing */
+.intro { font-size: 1.1rem; max-width: 34rem; }
+.panel { padding: 0.5rem 1.5rem 1.5rem; box-shadow: var(--shadow); }
+.features article { padding: 1.25rem 1.5rem; transition: transform .15s, border-color .15s; }
+.features article:hover { transform: translateY(-3px); border-color: var(--accent); }
+nav a:hover { color: var(--accent); }
