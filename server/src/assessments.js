@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { scoreAnswers } from './scoring.js';
 import { pool } from './db.js';
 import { requireAuth, requireRole } from './middleware.js';
 
@@ -40,4 +41,33 @@ assessmentsRouter.get('/:id/questions', async (req, res) => {
     [req.params.id]
   );
   res.json({ ...assessment.rows[0], questions: questions.rows });
+});
+
+// Score a submitted quiz and record the attempt
+assessmentsRouter.post('/:id/submit', async (req, res) => {
+  const answers = req.body?.answers;
+  if (!answers || typeof answers !== 'object' || Array.isArray(answers)) {
+    return res.status(400).json({ error: 'answers must be an object' });
+  }
+
+  const assessment = await pool.query('SELECT id, pass_percent FROM assessments WHERE id = $1', [
+    req.params.id,
+  ]);
+  if (!assessment.rows[0]) {
+    return res.status(404).json({ error: 'Assessment not found' });
+  }
+  const questions = await pool.query(
+    'SELECT id, correct_index FROM questions WHERE assessment_id = $1',
+    [req.params.id]
+  );
+
+  const { score, total } = scoreAnswers(questions.rows, answers);
+  const percent = total ? Math.round((100 * score) / total) : 0;
+  const passed = total > 0 && percent >= assessment.rows[0].pass_percent;
+
+  await pool.query(
+    'INSERT INTO attempts (user_id, assessment_id, score, total, passed) VALUES ($1, $2, $3, $4, $5)',
+    [req.user.id, req.params.id, score, total, passed]
+  );
+  res.status(201).json({ score, total, percent, passed, pass_percent: assessment.rows[0].pass_percent });
 });
