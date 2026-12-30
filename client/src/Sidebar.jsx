@@ -4,6 +4,7 @@ const menus = {
   talent: [
     ['jobs', 'Find Jobs', 'search'],
     ['applications', 'My Applications', 'file'],
+    ['assessments', 'Assessments', 'award'],
     ['messages', 'Messages', 'chat'],
     ['profile', 'Profile & Skills', 'user'],
   ],
@@ -22,6 +23,7 @@ const icons = {
   user: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
   briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></>,
   plus: <path d="M12 5v14M5 12h14" />,
+  award: <><circle cx="12" cy="9" r="6" /><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5" /></>,
 };
 
 function Icon({ name }) {

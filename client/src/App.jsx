@@ -8,10 +8,12 @@ import MySkills from './MySkills.jsx';
 import MyProfile from './MyProfile.jsx';
 import MyApplications from './MyApplications.jsx';
 import Messages from './Messages.jsx';
+import Assessments from './Assessments.jsx';
 
 const titles = {
   jobs: 'Opportunities',
   applications: 'My Applications',
+  assessments: 'Skill Assessments',
   profile: 'Profile & Skills',
   myjobs: 'My Job Posts',
   post: 'Post a Job',
@@ -72,6 +74,7 @@ export default function App() {
         <h2>{titles[view]}</h2>
         {view === 'jobs' && <Jobs user={user} reloadKey={reloadKey} onApplied={reload} />}
         {view === 'applications' && <MyApplications reloadKey={reloadKey} />}
+        {view === 'assessments' && <Assessments />}
         {view === 'profile' && (
           <>
             <MyProfile />
