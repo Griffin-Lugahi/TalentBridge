@@ -13,13 +13,16 @@ export default function MyApplications({ reloadKey }) {
   }, [reloadKey]);
 
   return (
-    <div className="auth">
-      <h2>My applications</h2>
+    <div className="applications">
       {applications.length === 0 && <p>You have not applied for any jobs yet</p>}
       {applications.map((app) => (
-        <p key={app.id}>
-          <strong>{app.title}</strong> at {app.company} · <span className="chip">{app.status}</span>
-        </p>
+        <div key={app.id} className="app-row">
+          <div>
+            <strong>{app.title}</strong>
+            <p>{app.company}</p>
+          </div>
+          <span className={`chip status-${app.status}`}>{app.status}</span>
+        </div>
       ))}
     </div>
   );

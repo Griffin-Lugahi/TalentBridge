@@ -43,3 +43,16 @@ nav a:hover { color: var(--accent); }
 .job .chip { cursor: default; }
 .apply-row { display: flex; align-items: center; gap: 0.75rem; }
 .note { font-size: 0.9rem; }
+
+/* statuses */
+.app-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 0.75rem; box-shadow: var(--shadow); }
+.app-row p { margin: 0.15rem 0 0; color: var(--muted); }
+.chip { text-transform: capitalize; }
+.status-submitted { color: var(--muted); }
+.status-shortlisted { color: var(--good); border-color: var(--good); background: color-mix(in srgb, var(--good) 15%, var(--card)); }
+.status-rejected { color: #e5484d; border-color: #e5484d; background: color-mix(in srgb, #e5484d 12%, var(--card)); }
+
+/* messages and tidy-up */
+.thread, .contacts button { box-shadow: var(--shadow); }
+.bubble { line-height: 1.4; }
+h2 { margin-top: 0; }
