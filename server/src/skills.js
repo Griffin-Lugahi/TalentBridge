@@ -25,9 +25,14 @@ skillsRouter.put('/mine', requireAuth, requireRole('talent'), async (req, res) =
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
-    await client.query('DELETE FROM talent_skills WHERE user_id = $1', [req.user.id]);
+    // Remove only the skills that were unticked, so verified skills keep their badge
     await client.query(
-      'INSERT INTO talent_skills (user_id, skill_id) SELECT $1, unnest($2::int[])',
+      'DELETE FROM talent_skills WHERE user_id = $1 AND skill_id <> ALL($2::int[])',
+      [req.user.id, ids]
+    );
+    await client.query(
+      `INSERT INTO talent_skills (user_id, skill_id) SELECT $1, unnest($2::int[])
+       ON CONFLICT (user_id, skill_id) DO NOTHING`,
       [req.user.id, ids]
     );
     await client.query('COMMIT');

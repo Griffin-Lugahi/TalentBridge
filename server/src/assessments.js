@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { scoreAnswers } from './scoring.js';
 import { pool } from './db.js';
+import { scoreAnswers } from './scoring.js';
 import { requireAuth, requireRole } from './middleware.js';
 
 export const assessmentsRouter = Router();
@@ -69,5 +69,16 @@ assessmentsRouter.post('/:id/submit', async (req, res) => {
     'INSERT INTO attempts (user_id, assessment_id, score, total, passed) VALUES ($1, $2, $3, $4, $5)',
     [req.user.id, req.params.id, score, total, passed]
   );
+
+  // Passing adds the skill to the talent's profile and marks it as verified
+  if (passed) {
+    await pool.query(
+      `INSERT INTO talent_skills (user_id, skill_id, verified)
+       SELECT $1, skill_id, true FROM assessments WHERE id = $2
+       ON CONFLICT (user_id, skill_id) DO UPDATE SET verified = true`,
+      [req.user.id, req.params.id]
+    );
+  }
+
   res.status(201).json({ score, total, percent, passed, pass_percent: assessment.rows[0].pass_percent });
 });
