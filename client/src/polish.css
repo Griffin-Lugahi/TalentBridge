@@ -106,3 +106,7 @@ button:disabled { opacity: 0.45; cursor: default; filter: none; transform: none;
 .menu button { display: flex; align-items: center; gap: 0.75rem; }
 .menu .count { margin-left: auto; }
 .icon { width: 1.15rem; height: 1.15rem; flex: none; }
+
+/* toolbar */
+.toolbar { display: flex; gap: 0.75rem; align-items: center; margin: 1rem 0; }
+.toolbar .search { margin: 0; flex: 1; min-width: 0; }

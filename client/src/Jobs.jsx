@@ -5,6 +5,7 @@ export default function Jobs({ user, reloadKey, onApplied }) {
   const [message, setMessage] = useState('Loading jobs…');
   const [notes, setNotes] = useState({});
   const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('newest');
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -30,20 +31,31 @@ export default function Jobs({ user, reloadKey, onApplied }) {
     if (res.ok) onApplied?.();
   }
 
-  const shown = jobs.filter((job) =>
-    `${job.title} ${job.company} ${job.location ?? ''} ${job.skills.join(' ')}`
-      .toLowerCase()
-      .includes(query.toLowerCase())
-  );
+  const shown = jobs
+    .filter((job) =>
+      `${job.title} ${job.company} ${job.location ?? ''} ${job.skills.join(' ')}`
+        .toLowerCase()
+        .includes(query.toLowerCase())
+    )
+    // The server already returns newest first, so only "best match" needs sorting
+    .sort((a, b) => (sort === 'match' ? (b.match ?? -1) - (a.match ?? -1) : 0));
 
   return (
     <section>
-      <input
-        className="search"
-        placeholder="Search by title, skill or company"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
+      <div className="toolbar">
+        <input
+          className="search"
+          placeholder="Search by title, skill or company"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        {user?.role === 'talent' && (
+          <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort jobs">
+            <option value="newest">Newest first</option>
+            <option value="match">Best match first</option>
+          </select>
+        )}
+      </div>
       {message && <p>{message}</p>}
       {!message && shown.length === 0 && <p>No jobs match your search</p>}
       {shown.map((job) => (
