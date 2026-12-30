@@ -23,12 +23,27 @@ messagesRouter.param('userId', (req, res, next, id) =>
   /^\d{1,9}$/.test(id) ? next() : res.status(400).json({ error: 'Invalid id' })
 );
 
+// Contacts, each with the number of messages I have not read yet
 messagesRouter.get('/contacts', async (req, res) => {
   const result = await pool.query(
-    `SELECT id, name, role FROM users WHERE id IN (${CONTACTS}) ORDER BY name`,
+    `SELECT u.id, u.name, u.role,
+            (SELECT COUNT(*)::int FROM messages m
+             WHERE m.sender_id = u.id AND m.recipient_id = $1 AND m.read_at IS NULL) AS unread
+     FROM users u
+     WHERE u.id IN (${CONTACTS})
+     ORDER BY u.name`,
     [req.user.id]
   );
   res.json(result.rows);
+});
+
+// Total unread, for the badge in the sidebar
+messagesRouter.get('/unread', async (req, res) => {
+  const result = await pool.query(
+    'SELECT COUNT(*)::int AS total FROM messages WHERE recipient_id = $1 AND read_at IS NULL',
+    [req.user.id]
+  );
+  res.json(result.rows[0]);
 });
 
 async function allowed(me, other) {
@@ -39,10 +54,16 @@ async function allowed(me, other) {
   return result.rows.length > 0;
 }
 
+// Opening a conversation marks the other person's messages as read
 messagesRouter.get('/:userId', async (req, res) => {
   if (!(await allowed(req.user.id, req.params.userId))) {
     return res.status(403).json({ error: 'You cannot message this person' });
   }
+  await pool.query(
+    `UPDATE messages SET read_at = now()
+     WHERE recipient_id = $1 AND sender_id = $2 AND read_at IS NULL`,
+    [req.user.id, req.params.userId]
+  );
   const result = await pool.query(
     `SELECT id, sender_id, body, created_at FROM messages
      WHERE (sender_id = $1 AND recipient_id = $2) OR (sender_id = $2 AND recipient_id = $1)
