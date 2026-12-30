@@ -35,9 +35,19 @@ export default function MyProfile() {
     setMessage(data.message || data.error);
   }
 
+  const filled = Object.values(profile).filter((value) => value.trim()).length;
+  const percent = Math.round((filled / 3) * 100);
+
   return (
     <form onSubmit={save} className="auth">
       <h2>My profile</h2>
+      <div className="progress-wrap">
+        <div className="progress-text">
+          <span>Profile completeness</span>
+          <strong>{percent}%</strong>
+        </div>
+        <div className="progress"><div style={{ width: `${percent}%` }} /></div>
+      </div>
       <input name="headline" value={profile.headline} onChange={change} placeholder="Headline, e.g. Full Stack Developer" maxLength={120} />
       <input name="location" value={profile.location} onChange={change} placeholder="Location" maxLength={100} />
       <textarea name="bio" value={profile.bio} onChange={change} placeholder="A short bio" rows={4} maxLength={2000} />

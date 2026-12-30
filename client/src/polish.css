@@ -110,3 +110,9 @@ button:disabled { opacity: 0.45; cursor: default; filter: none; transform: none;
 /* toolbar */
 .toolbar { display: flex; gap: 0.75rem; align-items: center; margin: 1rem 0; }
 .toolbar .search { margin: 0; flex: 1; min-width: 0; }
+
+/* progress */
+.progress-text { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem; }
+.progress-text strong { color: var(--text); }
+.progress { height: 0.5rem; border-radius: 99px; background: var(--hover); overflow: hidden; }
+.progress div { height: 100%; background: var(--primary); transition: width 0.3s; }
