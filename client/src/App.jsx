@@ -68,7 +68,7 @@ export default function App() {
   return (
     <div className="dashboard">
       <Sidebar user={user} view={view} setView={setView} onLogout={logOut} unread={unread} />
-      <div className="content">
+      <div className="content" data-view={view}>
         <h2>{titles[view]}</h2>
         {view === 'jobs' && <Jobs user={user} reloadKey={reloadKey} onApplied={reload} />}
         {view === 'applications' && <MyApplications reloadKey={reloadKey} />}

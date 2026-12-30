@@ -57,3 +57,8 @@ textarea { padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #26304f;
 .composer input { flex: 1; min-width: 0; }
 @media (max-width: 800px) { .messages { grid-template-columns: 1fr; } }
 .count { background: #e5484d; color: #fff; border-radius: 99px; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem; margin-left: 0.5rem; }
+
+/* The dashboard already shows a page title, so hide the duplicate inside these screens */
+.content[data-view="applications"] .auth > h2,
+.content[data-view="myjobs"] .auth > h2,
+.content[data-view="post"] .auth > h2 { display: none; }
