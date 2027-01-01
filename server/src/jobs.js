@@ -105,6 +105,7 @@ jobsRouter.get('/:id/applicants', requireAuth, requireRole('employer'), async (r
             COALESCE((SELECT array_agg(s.name ORDER BY s.name)
                       FROM talent_skills ts JOIN skills s ON s.id = ts.skill_id
                       WHERE ts.user_id = u.id), '{}') AS skills,
+COALESCE((SELECT array_agg(s2.name ORDER BY s2.name) FROM talent_skills ts2 JOIN skills s2 ON s2.id = ts2.skill_id WHERE ts2.user_id = u.id AND ts2.verified), '{}') AS verified_skills,
             (SELECT ROUND(100.0 * COUNT(ts.skill_id) / COUNT(*))::int
              FROM job_skills js
              LEFT JOIN talent_skills ts ON ts.skill_id = js.skill_id AND ts.user_id = u.id
