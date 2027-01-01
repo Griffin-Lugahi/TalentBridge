@@ -5,21 +5,25 @@ const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem('token
 export default function MySkills({ onSaved }) {
   const [skills, setSkills] = useState([]);
   const [chosen, setChosen] = useState(new Set());
+  const [verified, setVerified] = useState(new Set());
   const [message, setMessage] = useState('');
 
   useEffect(() => {
     Promise.all([
       fetch('/api/skills').then((res) => res.json()),
       fetch('/api/skills/mine', { headers: authHeader() }).then((res) => res.json()),
+      fetch('/api/skills/verified', { headers: authHeader() }).then((res) => res.json()),
     ])
-      .then(([all, mine]) => {
+      .then(([all, mine, proven]) => {
         setSkills(all);
         setChosen(new Set(mine));
+        setVerified(new Set(proven));
       })
       .catch(() => setMessage('Could not load skills'));
   }, []);
 
   function toggle(id) {
+    if (verified.has(id)) return;
     const next = new Set(chosen);
     if (next.has(id)) next.delete(id);
     else next.add(id);
@@ -40,15 +44,20 @@ export default function MySkills({ onSaved }) {
   return (
     <div className="auth">
       <h2>My skills</h2>
+      <p className="hint">Skills marked with a tick are verified by an assessment and cannot be removed.</p>
       <div className="chips">
         {skills.map((skill) => (
-          <label key={skill.id} className={chosen.has(skill.id) ? 'chip on' : 'chip'}>
+          <label
+            key={skill.id}
+            className={`chip${chosen.has(skill.id) ? ' on' : ''}${verified.has(skill.id) ? ' verified' : ''}`}
+          >
             <input
               type="checkbox"
               checked={chosen.has(skill.id)}
+              disabled={verified.has(skill.id)}
               onChange={() => toggle(skill.id)}
             />
-            {skill.name}
+            {verified.has(skill.id) && '✓ '}{skill.name}
           </label>
         ))}
       </div>

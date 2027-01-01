@@ -140,3 +140,7 @@ button:disabled { opacity: 0.45; cursor: default; filter: none; transform: none;
 /* attempts */
 .attempt { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--border); }
 .attempt:first-of-type { border-top: none; }
+
+/* verified */
+.chip.verified { border-color: var(--good); color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--card)); }
+.chip.verified.on { color: var(--good); }
