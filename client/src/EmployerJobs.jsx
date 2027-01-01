@@ -78,7 +78,7 @@ export default function EmployerJobs({ reloadKey }) {
                     <p>{person.email}</p>
                     {person.bio && <p>{person.bio}</p>}
                     <div className="chips">
-                      {person.skills.map((name) => <span key={name} className="chip">{name}</span>)}
+                      {person.skills.map((name) => { const ok = person.verified_skills?.includes(name); return <span key={name} className={ok ? "chip verified" : "chip"}>{ok ? "✓ " : ""}{name}</span>; })}
                     </div>
                     <div className="actions">
                       <button
