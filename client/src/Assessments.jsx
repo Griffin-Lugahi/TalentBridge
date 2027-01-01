@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import Quiz from './Quiz.jsx';
+import Results from './Results.jsx';
 
 const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem('token')}` });
 
@@ -20,7 +21,7 @@ export default function Assessments() {
   useEffect(load, [load]);
 
   function finished(data) {
-    setResult({ ...data, skill: items.find((item) => item.id === taking)?.skill });
+    setResult({ ...data, id: taking, skill: items.find((item) => item.id === taking)?.skill });
     setTaking(null);
     load();
   }
@@ -29,14 +30,18 @@ export default function Assessments() {
     return <Quiz assessmentId={taking} onDone={finished} onCancel={() => setTaking(null)} />;
   }
 
+  if (result) {
+    return (
+      <Results
+        result={result}
+        onRetake={() => { setTaking(result.id); setResult(null); }}
+        onBack={() => setResult(null)}
+      />
+    );
+  }
+
   return (
     <div className="stack">
-      {result && (
-        <div className={result.passed ? 'post-card result pass' : 'post-card result fail'}>
-          <h3>{result.passed ? `Passed: ${result.skill} is now verified` : `Not passed this time`}</h3>
-          <p>You scored {result.score} of {result.total} ({result.percent}%). The pass mark is {result.pass_percent}%.</p>
-        </div>
-      )}
       <p className="meta">
         Pass an assessment to add the skill to your profile with a verified badge.
         Employers see it next to your name.
@@ -56,7 +61,7 @@ export default function Assessments() {
               <span className={item.passed ? 'chip status-shortlisted' : 'chip'}>
                 {item.passed ? 'Verified' : item.best !== null ? 'Not passed yet' : 'Not taken'}
               </span>
-              <button type="button" className="btn-sm" onClick={() => { setResult(null); setTaking(item.id); }}>
+              <button type="button" className="btn-sm" onClick={() => setTaking(item.id)}>
                 {item.best !== null ? 'Retake' : 'Start'}
               </button>
             </div>

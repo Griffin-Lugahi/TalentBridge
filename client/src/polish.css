@@ -132,3 +132,7 @@ button:disabled { opacity: 0.45; cursor: default; filter: none; transform: none;
 .result.fail { border-color: #e5484d; }
 .result h3 { margin: 0.5rem 0 0.25rem; }
 .result p { margin: 0 0 0.5rem; color: var(--muted); }
+
+/* results */
+.ring { width: 5rem; height: 5rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.25rem; border: 4px solid var(--good); }
+.result.fail .ring { border-color: #e5484d; }
