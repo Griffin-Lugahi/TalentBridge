@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Quiz from './Quiz.jsx';
 import Results from './Results.jsx';
+import History from './History.jsx';
 
 const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem('token')}` });
 
@@ -46,6 +47,7 @@ export default function Assessments() {
         Pass an assessment to add the skill to your profile with a verified badge.
         Employers see it next to your name.
       </p>
+<History reloadKey={result} />
       {loaded && items.length === 0 && <p>No assessments are available yet</p>}
       {items.map((item) => (
         <article key={item.id} className="post-card">
