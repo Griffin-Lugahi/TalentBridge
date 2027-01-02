@@ -4,6 +4,7 @@ import Results from './Results.jsx';
 import History from './History.jsx';
 
 const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem('token')}` });
+const minutes = (seconds) => Math.ceil(seconds / 60);
 
 export default function Assessments() {
   const [items, setItems] = useState([]);
@@ -45,9 +46,9 @@ export default function Assessments() {
     <div className="stack">
       <p className="meta">
         Pass an assessment to add the skill to your profile with a verified badge.
-        Employers see it next to your name.
+        Employers see it next to your name. After a failed attempt there is a short wait before you can retake it.
       </p>
-<History reloadKey={result} />
+      <History />
       {loaded && items.length === 0 && <p>No assessments are available yet</p>}
       {items.map((item) => (
         <article key={item.id} className="post-card">
@@ -63,8 +64,15 @@ export default function Assessments() {
               <span className={item.passed ? 'chip status-shortlisted' : 'chip'}>
                 {item.passed ? 'Verified' : item.best !== null ? 'Not passed yet' : 'Not taken'}
               </span>
-              <button type="button" className="btn-sm" onClick={() => setTaking(item.id)}>
-                {item.best !== null ? 'Retake' : 'Start'}
+              <button
+                type="button"
+                className="btn-sm"
+                disabled={item.wait_seconds > 0}
+                onClick={() => setTaking(item.id)}
+              >
+                {item.wait_seconds > 0
+                  ? `Retake in ${minutes(item.wait_seconds)} min`
+                  : item.best !== null ? 'Retake' : 'Start'}
               </button>
             </div>
           </div>
