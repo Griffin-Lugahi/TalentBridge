@@ -15,6 +15,11 @@ export default function Quiz({ assessmentId, onDone, onCancel }) {
       .catch(() => setError('Could not load the quiz'));
   }, [assessmentId]);
 
+  function cancel() {
+    const started = Object.keys(answers).length > 0;
+    if (!started || window.confirm('Leave this quiz? Your answers will be lost.')) onCancel();
+  }
+
   async function submit() {
     setSubmitting(true);
     setError('');
@@ -42,22 +47,27 @@ export default function Quiz({ assessmentId, onDone, onCancel }) {
     );
   }
 
+  const count = quiz.questions.length;
   const answered = Object.keys(answers).length;
 
   return (
     <div className="stack">
-      <div className="post-head">
-        <div>
-          <h3>{quiz.title}</h3>
-          <p className="meta">Pass mark {quiz.pass_percent}% · {answered} of {quiz.questions.length} answered</p>
+      <div className="quiz-top">
+        <div className="post-head">
+          <div>
+            <h3>{quiz.title}</h3>
+            <p className="meta" aria-live="polite">
+              Pass mark {quiz.pass_percent}% · {answered} of {count} answered
+            </p>
+          </div>
+          <button type="button" className="btn-outline" onClick={cancel}>Cancel</button>
         </div>
-        <button type="button" className="btn-outline" onClick={onCancel}>Cancel</button>
+        <div className="progress"><div style={{ width: `${(answered / count) * 100}%` }} /></div>
       </div>
-      <div className="progress"><div style={{ width: `${(answered / quiz.questions.length) * 100}%` }} /></div>
 
       {quiz.questions.map((question, number) => (
         <fieldset key={question.id} className="question">
-          <legend>{number + 1}. {question.prompt}</legend>
+          <legend><span className="num">{number + 1}</span>{question.prompt}</legend>
           {question.options.map((option, index) => (
             <label key={index} className={answers[question.id] === index ? 'option on' : 'option'}>
               <input
@@ -73,8 +83,8 @@ export default function Quiz({ assessmentId, onDone, onCancel }) {
       ))}
 
       {error && <p className="msg err" role="alert">{error}</p>}
-      <button type="button" disabled={answered < quiz.questions.length || submitting} onClick={submit}>
-        {submitting ? 'Submitting…' : 'Submit answers'}
+      <button type="button" disabled={answered < count || submitting} onClick={submit}>
+        {submitting ? 'Submitting…' : answered < count ? `Answer ${count - answered} more to submit` : 'Submit answers'}
       </button>
     </div>
   );

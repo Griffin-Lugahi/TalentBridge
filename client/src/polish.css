@@ -144,3 +144,8 @@ button:disabled { opacity: 0.45; cursor: default; filter: none; transform: none;
 /* verified */
 .chip.verified { border-color: var(--good); color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--card)); }
 .chip.verified.on { color: var(--good); }
+
+/* quiz polish */
+.quiz-top { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 0.75rem 0; display: grid; gap: 0.5rem; }
+.num { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: 0.6rem; border-radius: 50%; font-size: 0.85rem; background: var(--primary); color: #fff; }
+.option { min-height: 2.5rem; }
